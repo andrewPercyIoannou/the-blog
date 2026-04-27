@@ -1,0 +1,23 @@
+<%- include("partials/header.ejs") %>
+<main>
+<div>
+    <div class="actions">
+
+  <a href="/write" class="write-btn"> Write a post </a>
+
+</div>
+
+
+<%if(locals.posts){%>
+   <% posts.forEach((post, index)=>{ %>
+
+    <a href="/post/<%=index%>" class="post-card">
+    <h2><%= post.title %></h2>
+    </a>
+   <% })%>
+
+
+<% } %>
+</div>
+</main>
+<%- include("partials/footer.ejs") %>

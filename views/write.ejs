@@ -1,0 +1,33 @@
+<%- include("partials/header.ejs") %>
+<main>
+<div>
+
+<form action="<%= locals.post ? '/post/' + id + '?_method=PUT' : '/write' %>" method="POST">
+  <input
+    name="title"
+    type="text"
+    value="<%= locals.post ? post.title : '' %>"
+    placeholder="Blog Post Title"
+  />
+  <br />
+  <br />
+  <textarea name="blog">
+        <%= locals.post ? post.blog : '' %>
+    </textarea
+  >
+  <input type="submit" />
+</form>
+</div>
+</main>
+<script>
+    document.querySelector('form').addEventListener('submit', function(e) {
+        const title = document.querySelector('input[name="title"]').value.trim();
+        
+
+        if (!title) {
+            e.preventDefault();
+            alert('Please fill in both the title and the blog content!');
+        }
+    });
+</script>
+<%- include("partials/footer.ejs") %>
