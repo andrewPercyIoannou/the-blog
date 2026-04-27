@@ -1,22 +1,18 @@
 <%- include("partials/header.ejs") %>
 <main>
-<div>
-<h1>
-<%= post.title %>
-</h1>
-<br>
-<%= post.blog %>
-<br>
-<br>
-<div class="post-actions">
-<a href="/post/<%= id %>/edit">Edit</a>
-<form action="/post/<%= id %>?_method=DELETE" method="POST">
-    <input type="hidden" name="_method" value="DELETE">
-    <input type="submit" value="Delete">
-</form>
-</div>
-
-
-</div>
+  <div>
+    <h1><%= post.title %></h1>
+    <br />
+    <%= post.blog %>
+    <br />
+    <br />
+    <div class="post-actions">
+      <a href="/post/<%= id %>/edit">Edit</a>
+      <form action="/post/<%= id %>?_method=DELETE" method="POST">
+        <input type="hidden" name="_method" value="DELETE" />
+        <input type="submit" value="Delete" />
+      </form>
+    </div>
+  </div>
 </main>
 <%- include("partials/footer.ejs") %>
